@@ -1,42 +1,54 @@
-# ZOLOZ AI Tools
+# ZOLOZ Support Skills
 
-Agent skills for ZOLOZ product integration and support. These tools are designed for skill-compatible AI coding agents such as Claude Code, Codex/OpenAI agents, Cursor, OpenCode, and similar developer assistants.
+`zoloz-support` is an agent skill for ZOLOZ product integration and support. It helps skill-compatible AI coding agents answer practical ZOLOZ questions with official documentation and implementation examples.
 
-## What's Included
+Use it when you need help with:
 
-### zoloz-support
+- Choosing the right ZOLOZ product for an eKYC, biometric verification, OCR, AML, or risk-control scenario.
+- Integrating ZOLOZ into Android, iOS, H5, PC, Flutter, React Native, HarmonyOS, or server-side API workflows.
+- Understanding API flows such as initialize, `checkresult`, signing, encryption, idempotency, result handling, and error codes.
+- Working with SDK concepts such as `metaInfo`, `clientCfg`, `ZLZFacade`, `ZLZRequest`, `ZLZResponse`, and callbacks.
+- Troubleshooting environment, credential, signature, status, and Portal operation issues.
+- Comparing products, planning rollout steps, and preparing customer-facing integration guidance.
 
-`zoloz-support` turns an AI coding agent into a ZOLOZ product and integration assistant. It provides:
+The skill responds in the user's language. Ask in English, Chinese, Bahasa Indonesia, Vietnamese, Thai, Malay, or another language, and the agent should answer in that same language while keeping API names, SDK classes, parameters, and error codes in their original form.
 
-- **Product guidance**: Real ID, Connect, Face Capture, Face Compare, ID Recognition, ID Network, NFC Reader, CN Authority, AML, RealDoc, GeoTrust Locator, and related ZOLOZ products.
-- **Integration support**: Android, iOS, H5, PC, Flutter, React Native, HarmonyOS, and pure API mode, with Public/Private Key or AK/SK authentication.
-- **API troubleshooting**: request signing, encryption, initialization, `checkresult`, result status, error codes, and environment mismatch issues.
-- **SDK guidance**: `metaInfo`, `clientCfg`, `ZLZFacade`, `ZLZRequest`, `ZLZResponse`, and common callback flows.
-- **Portal operations**: credentials, Case Search, UI configuration, blacklist management, dashboards, and operational checks.
-- **Product selection and pricing support**: product comparison, scenario fit, billing concepts, and purchase guidance.
+Supported ZOLOZ topics include Real ID, Connect, Face Capture, Face Compare, ID Recognition, ID Network, NFC Reader, CN Authority, AML, Deeper, RealDoc, GeoTrust Locator, ZOLOZ Portal, and related integration topics.
 
 The skill guides the agent to answer from official ZOLOZ documentation and relevant GitHub examples instead of relying only on model memory.
 
 ## Installation
 
-### Recommended: Skills CLI
+### Claude Code
 
-Install into the current project:
+Install globally for Claude Code:
 
 ```bash
-npx skills add zoloz-pte-ltd/zoloz-ai-tools --skill zoloz-support -y
+npx skills add https://github.com/zoloz-pte-ltd/zoloz-ai-tools/tree/master/skills/zoloz-support --agent claude-code --global --copy --yes
 ```
 
-Install globally for your user:
+This installs the skill at `~/.claude/skills/zoloz-support`. If Claude Code was already running and the `~/.claude/skills` directory did not exist before installation, start a new Claude Code session before using the skill.
+
+To install only for the current project, run this from the project root:
 
 ```bash
-npx skills add zoloz-pte-ltd/zoloz-ai-tools --skill zoloz-support -g -y
+npx skills add https://github.com/zoloz-pte-ltd/zoloz-ai-tools/tree/master/skills/zoloz-support --agent claude-code --copy --yes
 ```
 
-Install for specific agents, for example Claude Code and Codex:
+This installs the skill at `.claude/skills/zoloz-support` in the current project.
+
+### Other Agents
+
+Install globally for Codex/OpenAI agents:
 
 ```bash
-npx skills add zoloz-pte-ltd/zoloz-ai-tools --skill zoloz-support --agent claude-code codex -y
+npx skills add https://github.com/zoloz-pte-ltd/zoloz-ai-tools/tree/master/skills/zoloz-support --agent codex --global --copy --yes
+```
+
+Install for multiple agents:
+
+```bash
+npx skills add https://github.com/zoloz-pte-ltd/zoloz-ai-tools/tree/master/skills/zoloz-support --agent claude-code codex --global --copy --yes
 ```
 
 List the skills available in this repository without installing:
@@ -78,7 +90,7 @@ For other tools, copy `skills/zoloz-support` into that tool's skill directory.
 
 ## Usage
 
-Once installed in a compatible agent, the skill should trigger automatically when you mention ZOLOZ-related topics. If your agent does not support automatic skill triggering, explicitly ask it to use the `zoloz-support` skill.
+Once installed in a compatible agent, the skill should trigger automatically when you mention ZOLOZ-related topics. In Claude Code, you can also invoke it directly with `/zoloz-support`.
 
 Example prompts:
 
@@ -92,6 +104,14 @@ My checkresult API returns SYSTEM_ERROR with status I. What should I do?
 How do I set up H5 eKYC in a pure web app without a native app?
 
 我要接入 AML 反洗钱筛查，Java 后端怎么调用 Screen API？
+
+Bagaimana cara mengintegrasikan ZOLOZ Real ID untuk onboarding pengguna di Indonesia?
+
+Tôi nên dùng Real ID hay Face Compare cho quy trình eKYC tại Việt Nam?
+
+ในไทยควรใช้ Connect หรือ Real ID สำหรับการเปิดบัญชีธนาคารออนไลน์?
+
+Bagaimana saya boleh menyemak ralat tandatangan gateway untuk integrasi AK/SK?
 ```
 
 Trigger topics include: ZOLOZ, eKYC, Real ID, Connect, Face Capture, Face Compare, ID Recognition, ID Network, NFC Reader, CN Authority, AML, Deeper, RealDoc, GeoTrust Locator, gateway signing, `checkresult`, initialize API, `metaInfo`, `ZLZFacade`, `ZLZRequest`, and ZOLOZ Portal.
